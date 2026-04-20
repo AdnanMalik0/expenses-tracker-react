@@ -1,0 +1,55 @@
+.chart-grid { display: grid; gap: 16px; margin-bottom: 16px; }
+.row-2 { grid-template-columns: 1fr 1fr; }
+.row-1 { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .row-2 { grid-template-columns: 1fr; } }
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.chart-card-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: 16px; flex-wrap: wrap; gap: 10px;
+}
+.chart-title { font-size: 0.9rem; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.chart-subtitle { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+
+.chart-wrap { position: relative; width: 100%; }
+.chart-wrap.h-300 { height: 300px; }
+.chart-wrap.h-320 { height: 320px; }
+.chart-wrap.h-360 { height: 360px; }
+
+@media (max-width: 480px) {
+  .chart-grid { gap: 10px; }
+  .chart-card { padding: 12px 10px; }
+  .chart-card-header { margin-bottom: 10px; gap: 6px; }
+  .chart-title { font-size: 0.82rem; }
+  .chart-subtitle { font-size: 0.68rem; }
+  .chart-wrap.h-300,
+  .chart-wrap.h-320,
+  .chart-wrap.h-360 { height: 220px; }
+}
+
+.section-gap { margin-bottom: 16px; }
+
+.section-divider {
+  display: flex; align-items: center; gap: 16px; margin: 28px 0 24px;
+}
+.section-divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+.section-divider-label {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 6px 18px; font-size: 0.72rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+.divider-dot { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); flex-shrink: 0; }
+
+@media (max-width: 480px) {
+  .section-divider { margin: 18px 0 14px; }
+  .section-divider-label { font-size: 0.65rem; padding: 4px 12px; }
+  .section-gap { margin-bottom: 10px; }
+}

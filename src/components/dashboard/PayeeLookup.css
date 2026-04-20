@@ -1,0 +1,248 @@
+/* ── Trigger button ────────────────────���─────────────────────── */
+.plu-trigger-btn {
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+/* ── Backdrop ─────────────────────────────────���──────────────── */
+.plu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 499;
+  animation: plu-fade-in 0.2s ease;
+}
+
+@keyframes plu-fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+/* ── Slide-in panel ──────────────────────────────────────────── */
+.plu-panel {
+  position: fixed;
+  top: 63px;
+  left: 0;
+  height: calc(100vh - 63px);
+  width: min(480px, 90vw);
+  background: rgba(26, 29, 39, 0.96);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-right: 1px solid var(--border);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 12px 0 48px rgba(0, 0, 0, 0.35);
+}
+
+.plu-panel.open { transform: translateX(0); }
+
+/* ── Panel header ────────────────────────────��───────────────── */
+.plu-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(26, 29, 39, 0.6);
+  flex-shrink: 0;
+  gap: 10px;
+}
+
+.plu-panel-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.plu-panel-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.plu-panel-close:hover { border-color: var(--red); color: var(--red); }
+
+/* ── Panel body ─────────────────────────────���────────────────── */
+.plu-panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Internals ────────────────────────────��──────────────────── */
+.plu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 16px 0;
+}
+
+.plu-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 8px;
+}
+
+.plu-search {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: var(--text);
+  font-size: 0.78rem;
+  outline: none;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.plu-search:focus { border-color: var(--accent); }
+
+.plu-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.plu-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--text);
+  transition: background 0.15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 36px;
+}
+
+.plu-list-item:first-child { border-top: none; }
+.plu-list-item:hover { background: var(--surface2); }
+.plu-list-item input[type=checkbox] { accent-color: var(--accent); flex-shrink: 0; }
+
+.plu-item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plu-item-amt { font-size: 0.72rem; color: var(--muted); flex-shrink: 0; }
+.plu-list-item.checked .plu-item-name { color: var(--accent); font-weight: 600; }
+
+.plu-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.plu-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.plu-toggle-label input { accent-color: var(--accent); }
+
+.plu-stats {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.plu-stat-empty {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 12px 0;
+}
+
+.plu-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.plu-stat { text-align: center; }
+.plu-stat-val { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.plu-stat-val.neg { color: var(--red); }
+.plu-stat-val.pos { color: var(--green); }
+
+.plu-stat-lbl {
+  font-size: 0.65rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+}
+
+.plu-stat-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.plu-stat-meta strong { color: var(--text); }
+
+.plu-chart-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 8px;
+}
+
+.plu-chart-wrap { height: 240px; position: relative; }
+
+/* ── Mobile ──────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .plu-panel {
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    /* Container absorbs the notch so background fills status-bar area */
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .plu-panel-header {
+    padding: 12px 14px;
+  }
+
+  .plu-panel-body {
+    padding: 12px 14px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .plu-stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .plu-chart-wrap { height: 200px; }
+}

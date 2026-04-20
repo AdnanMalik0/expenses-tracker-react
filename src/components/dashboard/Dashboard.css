@@ -1,0 +1,77 @@
+.charts-loading {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+#dashboard {
+  padding: 16px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  #dashboard {
+    padding: 10px;
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  #dashboard { padding: 12px; }
+}
+
+/* Monthly Spotlight accordion */
+.spotlight-accordion {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.spotlight-accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.spotlight-accordion-header:hover { background: var(--surface2); }
+
+.spotlight-accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.spotlight-accordion-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.spotlight-accordion-chevron {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  .spotlight-accordion { margin-top: 18px; }
+  .spotlight-accordion-header { padding: 14px 14px; }
+  .spotlight-accordion-sub { display: none; }
+}

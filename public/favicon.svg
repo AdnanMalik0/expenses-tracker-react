@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Dark app-icon background -->
+  <rect width="48" height="48" rx="11" fill="#0f1117"/>
+  <!-- Subtle inner border for depth -->
+  <rect x="1.5" y="1.5" width="45" height="45" rx="10" fill="none" stroke="#2e3250" stroke-width="1"/>
+  <!-- Translucent bar chart behind م -->
+  <g opacity="0.18">
+    <rect x="5"  y="31" width="6" height="13" rx="1.5" fill="#fbbf24"/>
+    <rect x="13" y="22" width="6" height="22" rx="1.5" fill="#fbbf24"/>
+    <rect x="21" y="27" width="6" height="17" rx="1.5" fill="#fbbf24"/>
+    <rect x="29" y="15" width="6" height="29" rx="1.5" fill="#fbbf24"/>
+    <rect x="37" y="23" width="6" height="21" rx="1.5" fill="#fbbf24"/>
+  </g>
+  <!-- Gold م on top -->
+  <text
+    x="24"
+    y="36"
+    text-anchor="middle"
+    font-family="'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Arabic Typesetting', serif"
+    font-size="31"
+    font-weight="700"
+    fill="#fbbf24"
+  >م</text>
+</svg>

@@ -1,0 +1,244 @@
+> Need further plans for (Dont start yet):                                                                                                                                                                                                     0. Let monthly spotlight section show up through a button at the top which takes the place when clicked.                                                                                                                                     1. making the app suited well for mobile phones                                                                                                                                                                                              2. Monthly Spotlight - Give options to manually select the salary cycle (start and end period) keep months to be default                                                                                                                     3. Monthly Spotlight - for each monthly view still allow the user to move the graph slightly however they want to view it - keeping the 30 day period                                                                                        4. Allow multiple filters in the "Review Transactions" page & in the "Transactions Explorer"                                                                                                                                                 5. Need the Exclude Payee/Transactions feature in the Pie chart as well                                                                                                                                                                      6. Have "Payee" lookup to be separate box which appears like the Transactions Explorer                                                                                                                                                       7. Do not have the Monthly Spotlight to be Pre-selected                                                                                                                                                                                    
+● Here's the full plan for all 7 items:
+
+  ---
+  0. Monthly Spotlight — Collapsed by Default, Toggle Button                                                                                                                                                                                 
+  Current: SpotlightSection renders fully expanded at top of dashboard.                                                                                                                                                                      
+  Plan:
+  - Add isSpotlightOpen state (default false) in Dashboard
+  - Render a single "🔦 Monthly Spotlight" toggle button in its place when collapsed — styled like the section divider label
+  - When open, slide/fade the full card in beneath the button
+  - The section divider label itself becomes the toggle (click to expand/collapse)
+  - No period auto-selected on open (ties into item 7)
+
+  ---
+  1. Mobile Optimisation
+
+  What's already done: PWA manifest, meta tags, safe-area insets, 44px touch targets, mobile bottom nav, code splitting, font-size:16px on inputs.
+
+  What's missing:
+
+  ┌──────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Step │                                                                   What                                                                   │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ A    │ Service worker via vite-plugin-pwa — caches app shell so it loads offline and is installable                                             │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ B    │ PWA icons — 192×192 and 512×512 PNG icons (current SVG favicon works but some Android launchers need PNG)                                │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ C    │ Swipe-to-close drawer — detect horizontal swipe (touchstart/touchmove/touchend) on the drawer                                            │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ D    │ Virtual list in TransactionDrawer — large statement files (1000+ rows) freeze on mobile; replace the table body with a windowed renderer │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ E    │ Lazy-load heavy components — React.lazy() + Suspense for Charts and SpotlightSection so the upload screen loads instantly                │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ F    │ Landscape layout — test and fix layout at 667×375 (iPhone landscape)                                                                     │
+  ├──────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ G    │ Prevent double-tap zoom on buttons (already -webkit-tap-highlight-color: transparent but need touch-action: manipulation everywhere)     │
+  └──────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  ---
+  2. Monthly Spotlight — Manual Salary Cycle Picker
+
+  Current: Salary cycle is hardcoded as 25th → 24th.
+
+  Plan:
+  - Add a "⚙️ Cycle" button next to the period dropdown
+  - Clicking opens a small inline settings panel (not a modal) with:
+    - Start day selector: 1–28 (default: 25)
+    - End day selector: auto-computed as start - 1 of next month, or allow manual override
+  - Store cycleStartDay in useState (local to SpotlightSection, or lifted to App for persistence)
+  - Pass cycleStartDay to getSalaryPeriodKey() — currently hardcoded to 25, make it a parameter
+  - Add a localStorage save/restore so the setting persists across sessions
+  - The period dropdown rebuilds whenever cycleStartDay changes
+
+  ---
+  3. Monthly Spotlight — Scrollable 30-Day Window
+
+  Current: Daily flow chart shows the entire selected period (fixed x-axis).
+
+  Plan:
+  - Add a "📅 30-day view" toggle button on the chart card
+  - When active: chart displays a 30-day sliding window with ← → navigation arrows
+  - windowStart state (index into dailyLabels) controls which 30 days are visible
+  - The chart data.labels and all three datasets are sliced to dailyLabels.slice(windowStart, windowStart + 30)
+  - Arrows are disabled at start/end of the period
+  - A small "Jan 25 – Feb 24 · showing Feb 01–Feb 28" label updates below the arrows
+  - Default view stays as the full period (no window)
+
+  ---
+  4. Multiple Filters — Review Transactions & Transaction Explorer
+
+  Current: Single field + single search term.
+
+  Plan:
+  - Replace the single search row with an active filters list — each filter is a pill with field: value ✕
+  - An "＋ Add Filter" button opens an inline row: field dropdown + value input + Add button
+  - Filters are AND-combined (all must match)
+  - Each pill has a ✕ to remove it individually; a "Clear All" button removes all
+  - Filter persistence: explorer filters reset on close; review filters persist within the session
+  - For the Exclusion Review modal specifically: add filter pills above the table with the same field options (date/payee/payer/amount)
+
+  ---
+  5. Exclude from Pie Chart (Doughnut)
+
+  Current: Doughnut chart slices have no click action. ChartPopup exists but is only wired to the Spotlight bar chart.
+
+  Plan:
+  - The Breakdown doughnut already uses COLORS array and has payee labels
+  - Add onClick to the Doughnut dataset options (same pattern as SpotlightSection's bar chart)
+  - On slice click: call onBarClick(payee, txns, nativeEvent) → opens ChartPopup
+  - ChartPopup already has "✕ Exclude All" and "🔍 View in Explorer" — no changes needed there
+  - Wire the click up in Charts.jsx → Breakdown component → pass handleBarClick down from Dashboard via context or prop
+
+  ---
+  6. Payee Lookup as Separate Drawer/Panel
+
+  Current: PayeeLookup is a collapsible section inside the Breakdown card — cramped on mobile.
+
+  Plan:
+  - Remove PayeeLookup from inside the chart card
+  - Replace the "📊 Payee Lookup" toggle button with one that opens a slide-in panel (same style as TransactionDrawer but from the left, or a centred modal on mobile)
+  - The panel is full-height, min(480px, 90vw) wide on desktop, full-screen on mobile
+  - Header: "📊 Payee Lookup" + close button
+  - Content: same as current (payee list + stats + monthly chart) but with more room — the monthly chart can be taller (240px instead of 160px), and stats grid can be 2-col on mobile
+  - State stays local to the panel (selected payees reset on close)
+  - The "All time" toggle and search remain
+  - On mobile, the bottom nav "Summary" button could also open this
+
+  ---
+  7. Monthly Spotlight — No Pre-selection
+
+  Current: useEffect auto-selects periods[0].key (most recent period) on mount.
+
+  Plan:
+  - Remove the auto-select useEffect
+  - Default selectedKey stays ''
+  - The empty state ("Select a period…") shows immediately
+  - This also means the period dropdown starts on — Select a Period —
+  - Ties into item 0: since the section is collapsed by default anyway, there's nothing to show until the user opens it and actively picks a period
+
+  ---
+  Implementation Order (suggested)
+
+  ┌──────────┬─────────────────────────┬────────────────────────────────────┐
+  │ Priority │          Item           │               Reason               │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 1        │ 7 — No pre-selection    │ Trivial, 2-line change             │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 2        │ 0 — Collapse spotlight  │ Small, unblocks clean layout       │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 3        │ 5 — Doughnut click      │ Small, wires existing ChartPopup   │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 4        │ 2 — Manual cycle picker │ Self-contained in SpotlightSection │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 5        │ 3 — 30-day window       │ Self-contained chart change        │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 6        │ 4 — Multiple filters    │ Affects two components             │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 7        │ 6 — Payee Lookup panel  │ Moderate refactor                  │
+  ├──────────┼─────────────────────────┼────────────────────────────────────┤
+  │ 8        │ 1 — Mobile PWA          │ Largest, multiple sub-tasks        │
+  └──────────┴─────────────────────────┴────────────────────────────────────┘
+
+  ---
+  Say "start" when you're ready and I'll work through them in the order above, one session at a time.
+
+✻ Cogitated for 42s
+
+> Good plan.                                                                                                                                                                                                                                   To clarify point 2. & point 3. -- maybe remove them and have the following instead & Show me the new Plan:                                                                                                                                   They are kind of dependent - Key notes:                                                                                                                                                                                                      1. the chart always shows a month by default (Jan, Feb, Mar)                                                                                                                                                                                 2. User has freedom to select for each month view a window he desires (minimum 30 day) - So they can after select the window select using a bar the window they want to see.                                                                 3. Based on the window selected all the graphs should then update                                                                                                                                                                            4. Ability of exclude a specific transaction from a day (lets discuss this, where will it make more sense to have - Maybe in the Transactions list which shows bottom right of Monthly Spotlight)                                          
+● Here's the revised full plan with old points 2 & 3 replaced:
+
+  ---
+  0. Monthly Spotlight — Collapsed by Default, Toggle Button                                                                                                                                                                                 
+  Same as before. Section is hidden until user clicks to expand. No period pre-selected on open.                                                                                                                                             
+  ---
+  1. Mobile Optimisation
+
+  Same as before:
+  - Service worker (offline/installable via vite-plugin-pwa)
+  - PWA icons (192×192, 512×512 PNG)
+  - Swipe-to-close drawer
+  - Virtual list in TransactionDrawer for large files
+  - Lazy-load Charts + SpotlightSection
+  - Landscape layout fixes
+
+  ---
+  2. Monthly Spotlight — Month Picker + Adjustable Window + Pan Slider (replaces old 2 & 3)
+
+  Period Dropdown — Calendar Months by Default
+  - Dropdown lists calendar months (Jan 2024, Feb 2024…) sorted newest first, derived from allData
+  - No salary-cycle logic by default — this is purely calendar months
+  - "Custom range…" option at the bottom of the dropdown opens two date inputs (start + end, minimum 30 days enforced)
+
+  Adjustable Window
+  - After selecting a month, a window size control appears (e.g., ± Extend window) — two small inputs or a ±day nudger that lets the user expand the start/end dates beyond the calendar month boundaries
+  - Minimum window = 30 days. No maximum
+  - Example: select "January 2024" → window defaults to Jan 1–Jan 31 → user extends to Jan 1–Feb 14 if they want
+
+  Pan Slider
+  - A noUiSlider bar sits below the window size control, spanning the full range of all available data
+  - The slider's two handles represent the current window start/end
+  - Dragging the whole range (both handles move together, keeping window size fixed) pans through time
+  - Alternatively the user can drag individual handles to resize
+
+  All Spotlight Charts Update Together
+  - Daily flow line chart, Top Expenses bar, Transaction list, and all 4 KPIs all react to the selected window in real time as the slider moves
+
+  ---
+  3. Monthly Spotlight — Per-Transaction Exclude in Transaction List (replaces old 4)
+
+  Where: Bottom-right transaction list inside the Spotlight card (the one with the date filter dropdown).
+
+  Discussion resolved: The list is the right place — it already shows individual transactions and is directly in context. A click on the chart point would be too small a target on mobile.
+
+  Plan:
+  - Add an ✕ / ↩ toggle button on each transaction row (same excl-toggle-btn style as TransactionDrawer)
+  - Calls toggleExclusion(r._key) from context
+  - Excluded rows render greyed out with strikethrough
+  - The spotlight KPIs and charts immediately recalculate (since they already filter by excludedKeys)
+  - A small excluded count badge appears next to the transaction list title when any are excluded: 3 excluded
+
+  ---
+  4. Multiple Filters — Review Transactions & Transaction Explorer (was point 4)
+
+  Same as before — filter pills, AND-combined, ＋ Add Filter button.
+
+  ---
+  5. Exclude from Pie Chart (Doughnut) (was point 5)
+
+  Same as before — wire ChartPopup to doughnut slice click.
+
+  ---
+  6. Payee Lookup as Separate Slide-In Panel (was point 6)
+
+  Same as before — remove from inside chart card, open as a dedicated panel.
+
+  ---
+  7. Monthly Spotlight — No Pre-selection (was point 7)
+
+  Same as before — remove auto-select, default to "— Select a Period —".
+
+  ---
+  Updated Implementation Order
+
+  ┌──────────┬───────────────────────────────────────────┬──────────────┐
+  │ Priority │                   Item                    │  Complexity  │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 1        │ 7 — No pre-selection                      │ Trivial      │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 2        │ 0 — Collapse spotlight toggle             │ Small        │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 3        │ 5 — Doughnut click → ChartPopup           │ Small        │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 4        │ 3 — Per-row exclude in spotlight txn list │ Small        │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 5        │ 2 — Month picker + window + pan slider    │ Medium-Large │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 6        │ 4 — Multiple filters (Review + Explorer)  │ Medium       │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 7        │ 6 — Payee Lookup panel                    │ Medium       │
+  ├──────────┼───────────────────────────────────────────┼──────────────┤
+  │ 8        │ 1 — Mobile PWA optimisation               │ Large        │
+  └──────────┴───────────────────────────────────────────┴──────────────┘
+
+  ---

@@ -1,0 +1,273 @@
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3250;
+  --accent: #4f8ef7;
+  --accent2: #7c5cbf;
+  --green: #34d399;
+  --red: #f87171;
+  --yellow: #fbbf24;
+  --text: #e2e8f0;
+  --muted: #8892a4;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+html { font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, select, button, textarea { font-family: inherit; }
+
+/* Prevent 300ms tap delay on all interactive elements */
+a, button, input, select, textarea, label, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+}
+.btn-primary:hover, .btn-primary:active { opacity: 0.88; transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover, .btn-ghost:active { border-color: var(--accent); color: var(--accent); }
+.btn-danger {
+  background: rgba(248,113,113,0.15);
+  color: var(--red);
+  border: 1px solid rgba(248,113,113,0.3);
+}
+.btn-danger:hover, .btn-danger:active { background: rgba(248,113,113,0.25); }
+
+/* ── Modals ──────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.72);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.7);
+  position: relative;
+}
+.modal-box.wide { max-width: 700px; }
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-subtitle {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+  line-height: 1.6;
+}
+.modal-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 8px;
+}
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.modal-select {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 0.82rem;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  -webkit-appearance: none;
+}
+.modal-select:focus { border-color: var(--accent); }
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Mobile modal slide-up ───────────────────────────────────── */
+@media (max-width: 480px) {
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal-box {
+    padding: 20px 16px 28px;
+    /* Push content above home indicator */
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+    max-height: 92dvh;
+    width: 100%;
+    max-width: 100%;
+  }
+  .modal-box.wide { max-width: 100%; border-radius: 20px 20px 0 0; }
+  .modal-footer { flex-direction: column-reverse; gap: 8px; }
+  .modal-footer .btn { width: 100%; justify-content: center; padding: 12px; font-size: 0.82rem; }
+}
+
+/* ── Touch targets ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .btn { min-height: 44px; touch-action: manipulation; }
+  .modal-select, select, input[type="text"], input[type="search"] {
+    min-height: 42px;
+    font-size: 16px !important;
+  }
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 40px; color: var(--muted);
+  font-size: 0.82rem; gap: 10px; text-align: center;
+}
+.empty-state span { font-size: 2rem; }
+
+body.modal-open { overflow: hidden !important; }
+
+/* ── Responsive utilities ────────────────────────────────────── */
+@media (max-width: 480px) { .hide-on-mobile { display: none !important; } }
+@media (min-width: 481px) { .hide-on-desktop { display: none !important; } }
+
+/* ── Mobile scroll & overflow ────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Prevent body scroll-through on iOS when drawer/modal open */
+  body.drawer-open,
+  body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+  }
+
+  /* Momentum scrolling on all scroll containers */
+  .drawer-body,
+  .expense-table-wrap,
+  .modal-box,
+  .spotlight-txn-list,
+  .plu-list {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ── iOS Safari: force scroll containers to use overflow-y scroll ─ */
+/* 'auto' can cause invisible overflow in Safari; 'scroll' is safer */
+.drawer-body,
+.plu-panel-body,
+.expense-table-wrap,
+.spotlight-txn-list,
+.plu-list,
+.review-table-wrap,
+.payee-filter-wrap {
+  overflow-y: scroll;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* ── Landscape phone layout (e.g. iPhone 667×375) ───────────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Reduce header footprint */
+  .app-header { min-height: 48px !important; padding: 8px 16px !important; }
+
+  /* Charts shorter in landscape */
+  .h-320 { height: 200px; }
+  .chart-wrap.h-300 { height: 180px; }
+
+  /* Modals scroll comfortably */
+  .modal-backdrop { align-items: center; padding: 8px; }
+  .modal-box { max-height: 90dvh; border-radius: 16px; max-width: 560px; }
+  .modal-box.wide { max-width: 700px; border-radius: 16px; }
+
+  /* Bottom nav hidden — no room in landscape */
+  .mobile-bottom-nav { display: none !important; }
+
+  /* Spotlight accordion less padding */
+  .spotlight-accordion { margin-top: 8px; }
+}
+
+/* ── Spotlight txn row — 2-column grid on mobile ─────────────── */
+@media (max-width: 480px) {
+  .spotlight-txn-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    gap: 2px 8px;
+    padding: 10px 12px;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .spotlight-txn-payee {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+  .spotlight-txn-date {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 0.7rem;
+  }
+  .spotlight-txn-amt {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    font-size: 0.9rem;
+    align-self: center;
+    text-align: right;
+  }
+}

@@ -1,0 +1,72 @@
+.chart-popup {
+  position: fixed;
+  z-index: 600;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-width: 220px;
+  max-width: 300px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  pointer-events: all;
+}
+
+.chart-popup-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 20px;
+}
+
+.chart-popup-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.chart-popup-meta strong { color: var(--text); }
+
+.chart-popup-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.chart-popup-actions .btn {
+  font-size: 0.72rem;
+  padding: 6px 11px;
+  flex: 1;
+  justify-content: center;
+}
+
+.chart-popup-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.chart-popup-close:hover { color: var(--text); }
+
+/* Mobile: pin to bottom */
+@media (max-width: 480px) {
+  .chart-popup {
+    position: fixed;
+    left: 16px !important;
+    right: 16px !important;
+    bottom: 72px !important;
+    top: auto !important;
+    max-width: none;
+  }
+}
