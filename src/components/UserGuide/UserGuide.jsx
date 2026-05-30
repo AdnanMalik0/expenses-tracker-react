@@ -54,7 +54,7 @@ const SECTIONS = [
   },
 ]
 
-export default function UserGuide({ isOpen, onClose }) {
+export default function UserGuide({ isOpen, onClose, fullscreen = false }) {
   useEffect(() => {
     if (!isOpen) return
     const handler = e => { if (e.key === 'Escape') onClose() }
@@ -65,7 +65,7 @@ export default function UserGuide({ isOpen, onClose }) {
   return (
     <>
       {isOpen && <div className="ug-backdrop" onClick={onClose} />}
-      <div className={`ug-panel ${isOpen ? 'open' : ''}`}>
+      <div className={`ug-panel ${isOpen ? 'open' : ''} ${fullscreen ? 'ug-full' : ''}`}>
         <div className="ug-header">
           <span className="ug-title">User Guide</span>
           <button className="ug-close" onClick={onClose} title="Close">✕</button>

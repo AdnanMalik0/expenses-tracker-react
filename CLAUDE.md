@@ -437,6 +437,60 @@ These were replaced because they were interdependent and the salary-cycle approa
 - State stays local to the panel (selected payees reset on close)
 - "All time" toggle and search remain
 
+---
+
+## Session — 2026-05-30
+
+### Bug Fixes — Overlapping & Alignment ✅
+
+**Root causes fixed:**
+
+| Bug | Fix |
+|---|---|
+| `overflow: hidden` on `.upload-zone-page` blocked vertical scroll on small phones | Changed to `overflow-x: clip` (clips orbs, allows scroll) |
+| `overflow: hidden` + `flex-wrap: nowrap` on `.header-right` clipped buttons silently | Removed `overflow: hidden` |
+| `.header-actions { flex-wrap: wrap }` let actions wrap to 2 rows, bloating header height | Changed to `flex-wrap: nowrap` |
+| Global `min-height: 44px` on `.btn` at ≤768px made header ~72px while panels assumed 63px | Added `min-height: 36px !important` for `.header-btn` in Header.css |
+| `.header-guide-btn` became oval (32×36px) due to `min-height` mismatch | Explicit `width: 36px; height: 36px; min-height: unset` on mobile |
+| `?` button not horizontally centred inside circle | Added `display: flex; justify-content: center; line-height: 1` to `.header-guide-btn` |
+| Spotlight txn row on mobile: `excl-toggle-btn` spilled to implicit 3rd grid row | Explicitly placed at `grid-column: 2; grid-row: 2` in index.css |
+| File-count badge overflowed header on very narrow phones (≤360px) | Hidden at ≤360px |
+
+**CSS variable `--header-height: 63px`** added to `:root` — used by drawer, PayeeLookup panel, UserGuide panel instead of hardcoded `63px`.
+
+**`hide-on-tablet` utility class** added (hides at ≤768px); Transactions header button changed from `hide-on-mobile` to `hide-on-tablet`.
+
+### Design Improvements ✅
+
+**Upload page — full visual redesign:**
+- Animated gradient orbs via `::before` / `::after` (blue top-right, purple bottom-left, CSS keyframe animations `upload-orb-a` / `upload-orb-b`)
+- Glassmorphic card: `backdrop-filter: blur(28px) saturate(1.6)`, gradient border `rgba(79,142,247,0.18)`, layered `box-shadow`, card lifts 4px on hover
+- Format tags restyled as rounded pills with accent-tinted border
+- `overflow-x: clip` keeps orbs from causing horizontal scroll without blocking vertical
+
+**KPI cards:**
+- Colour stripe `::before` has matching coloured `box-shadow` glow (green/red/blue/yellow/purple)
+- Cards lift 2px on hover (`transform: translateY(-2px)`)
+
+**Chart cards:**
+- Subtle accent border (`rgba(79,142,247,0.18)`) + deeper shadow on hover
+
+**Header:**
+- Darker gradient (`#1a1d27 → #0f1220`), added `box-shadow` with faint blue glow accent line
+
+**Charts — mobile label density:**
+- `maxTicksLimit: 7` + `autoSkip: true` on x-axis (`chartSetup.js`) — prevents label pile-up when many periods loaded
+- Doughnut legend: `position: 'bottom'` on screens ≤600px wide (was `'right'`, which overflowed on mobile)
+- Breakdown doughnut card uses `h-360`; mobile height raised to 300px for bottom legend room
+- Dashboard mobile `padding-bottom` increased from 56px to 72px (+ safe-area) — last chart clears bottom nav
+
+### `?` User Guide on Upload/Entry Page ✅
+
+- `UploadZone` renders a floating fixed `?` button (top-right, `z-index: 200`, glassmorphic background, safe-area aware)
+- Opens `<UserGuide fullscreen />` — guide panel is fullscreen (`top: 0; height: 100dvh`) since there is no header on the upload stage
+- `UserGuide` accepts a `fullscreen` prop; adds `.ug-full` CSS class when true
+- Dashboard header `?` is unchanged — opens guide anchored below the header as before
+
 ### Item 1 — Mobile PWA Original Planning Table
 
 | Step | What |

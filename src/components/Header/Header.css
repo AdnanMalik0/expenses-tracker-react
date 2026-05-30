@@ -1,6 +1,7 @@
 .app-header {
-  background: linear-gradient(135deg, #1a1d27 0%, #12162b 100%);
+  background: linear-gradient(135deg, #1a1d27 0%, #0f1220 100%);
   border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.3), 0 1px 0 rgba(79,142,247,0.07);
   padding: 14px 20px;
   display: flex;
   align-items: center;
@@ -9,10 +10,10 @@
   top: 0;
   z-index: 200;
   gap: 10px;
+  min-height: var(--header-height, 63px);
 }
 
-
-.header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.header-right { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; justify-content: flex-end; }
 
 .file-count-badge {
   background: var(--surface2);
@@ -24,7 +25,7 @@
   white-space: nowrap;
 }
 
-.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
 .header-btn { font-size: 0.78rem; padding: 7px 12px; }
 
 .txn-btn-badge {
@@ -47,6 +48,11 @@
   .reset-label-short { display: inline; }
 }
 
+/* Very narrow phones — hide badge to give buttons room */
+@media (max-width: 360px) {
+  .file-count-badge { display: none !important; }
+}
+
 .header-guide-btn {
   font-size: 0.85rem;
   font-weight: 700;
@@ -57,8 +63,20 @@
   flex-shrink: 0;
   color: var(--muted);
   border-color: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 .header-guide-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Override the global 44px touch-target rule for header buttons — keeps
+   header at exactly --header-height so drawer/panels align correctly */
+@media (max-width: 768px) {
+  .header-btn { min-height: 36px !important; }
+  /* Keep guide button a perfect circle — explicit size overrides min-height */
+  .header-guide-btn { width: 36px !important; height: 36px !important; min-height: unset !important; }
+}
 
 @supports (padding: max(0px)) {
   .app-header {

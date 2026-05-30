@@ -1,40 +1,130 @@
+/* ── Upload page ─────────────────────────────────────────────── */
 .upload-zone-page {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: calc(100vh - 63px);
+  min-height: 100vh;
   padding: 24px 16px;
+  /* clip orbs horizontally without blocking vertical scroll */
+  overflow-x: clip;
 }
 
+/* Animated background orbs */
+.upload-zone-page::before {
+  content: '';
+  position: absolute;
+  top: -140px;
+  right: -100px;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle at center, rgba(79,142,247,0.10) 0%, transparent 62%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: upload-orb-a 11s ease-in-out infinite alternate;
+}
+
+.upload-zone-page::after {
+  content: '';
+  position: absolute;
+  bottom: -120px;
+  left: -80px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle at center, rgba(124,92,191,0.09) 0%, transparent 62%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: upload-orb-b 14s ease-in-out infinite alternate;
+}
+
+@keyframes upload-orb-a {
+  from { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  to   { transform: translate(-50px, 35px) scale(1.15); opacity: 1; }
+}
+
+@keyframes upload-orb-b {
+  from { transform: translate(0, 0) scale(1.05); opacity: 0.8; }
+  to   { transform: translate(40px, -30px) scale(0.92); opacity: 1; }
+}
+
+/* ── Card ────────────────────────────────────────────────────── */
 .upload-card {
-  background: var(--surface);
-  border: 2px dashed var(--border);
-  border-radius: 24px;
-  padding: 44px 40px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(160deg, rgba(26,29,39,0.92) 0%, rgba(18,20,36,0.92) 100%);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(79,142,247,0.18);
+  border-radius: 28px;
+  padding: 52px 44px;
   text-align: center;
-  max-width: 560px;
+  max-width: 520px;
   width: 100%;
-  transition: border-color 0.3s, background 0.3s;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.55),
+    0 0 0 1px rgba(255,255,255,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.07);
+  transition:
+    border-color 0.4s cubic-bezier(0.4,0,0.2,1),
+    box-shadow 0.4s cubic-bezier(0.4,0,0.2,1),
+    transform 0.3s cubic-bezier(0.4,0,0.2,1);
   cursor: pointer;
 }
-@media (max-width: 480px) { .upload-card { padding: 32px 20px; border-radius: 18px; } }
 
-.upload-card:hover, .upload-card.drag-over {
-  border-color: var(--accent);
-  background: #1e2236;
+.upload-card:hover {
+  border-color: rgba(79,142,247,0.40);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.55),
+    0 0 60px rgba(79,142,247,0.09),
+    0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.09);
+  transform: translateY(-4px);
 }
 
+.upload-card.drag-over {
+  border-color: rgba(79,142,247,0.65);
+  background: linear-gradient(160deg, rgba(26,29,39,0.96) 0%, rgba(20,25,52,0.96) 100%);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.55),
+    0 0 80px rgba(79,142,247,0.14),
+    0 0 0 1px rgba(79,142,247,0.2),
+    inset 0 1px 0 rgba(79,142,247,0.15);
+  transform: translateY(-2px);
+}
+
+/* ── Card content ────────────────────────────────────────────── */
 .upload-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
-.upload-card h2 { font-size: 1.25rem; margin-bottom: 10px; }
-.upload-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin-bottom: 22px; }
 
 .upload-logo-wrap {
   display: flex;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
+.upload-card h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.upload-card p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  margin-bottom: 26px;
+}
+
+.upload-card p strong {
+  color: rgba(79,142,247,0.9);
+  font-weight: 600;
+}
+
+/* ── Cancel button ───────────────────────────────────────────── */
 .upload-cancel-btn {
   margin-top: 10px;
   font-size: 0.82rem;
@@ -42,36 +132,85 @@
 }
 .upload-cancel-btn:hover { color: var(--text); }
 
-.upload-credit {
-  margin-top: 24px;
-  font-size: 0.72rem;
-  font-style: italic;
-  color: var(--muted);
-  opacity: 0.6;
-}
-
+/* ── Format tags ─────────────────────────────────────────────── */
 .upload-info-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 20px;
   flex-wrap: wrap;
 }
 
 .format-tags { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+
 .tag {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 9px;
-  font-size: 0.72rem;
+  background: rgba(46,50,80,0.6);
+  border: 1px solid rgba(79,142,247,0.15);
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: 0.7rem;
   color: var(--muted);
+  letter-spacing: 0.3px;
+  transition: border-color 0.2s, color 0.2s;
 }
 
+.upload-card:hover .tag {
+  border-color: rgba(79,142,247,0.25);
+  color: rgba(226,232,240,0.75);
+}
+
+/* ── Credit ──────────────────────────────────────────────────── */
+.upload-credit {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--muted);
+  opacity: 0.5;
+  letter-spacing: 0.3px;
+}
+
+/* ── Floating guide button ───────────────────────────────────── */
+.upload-guide-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  right: max(16px, env(safe-area-inset-right, 16px));
+  z-index: 200;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(26,29,39,0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.upload-guide-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: rgba(79,142,247,0.10);
+  box-shadow: 0 0 14px rgba(79,142,247,0.2);
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 480px) {
-  .upload-zone-page { padding: 16px 12px; min-height: calc(100vh - 52px); }
-  .upload-card h2 { font-size: 1.1rem; }
-  .upload-card p { font-size: 0.8rem; }
+  .upload-zone-page { padding: 16px 12px; }
+  .upload-card { padding: 36px 22px; border-radius: 22px; }
+  .upload-card h2 { font-size: 1.15rem; }
+  .upload-card p { font-size: 0.8rem; margin-bottom: 22px; }
+  .upload-logo-wrap { margin-bottom: 18px; }
   .upload-icon { font-size: 2.4rem; margin-bottom: 12px; }
 }

@@ -10,9 +10,9 @@
 
 .ug-panel {
   position: fixed;
-  top: 63px;
+  top: var(--header-height, 63px);
   right: 0;
-  height: calc(100vh - 63px);
+  height: calc(100vh - var(--header-height, 63px));
   width: min(420px, 90vw);
   background: rgba(26, 29, 39, 0.97);
   backdrop-filter: blur(18px) saturate(1.4);
@@ -102,6 +102,14 @@
   position: absolute;
   left: 0;
   color: var(--muted);
+}
+
+/* Fullscreen variant — used when opened from upload page (no header) */
+.ug-panel.ug-full {
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 @media (max-width: 480px) {

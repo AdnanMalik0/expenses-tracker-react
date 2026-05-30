@@ -23,7 +23,7 @@ export const CHART_DEFAULTS = {
     },
   },
   scales: {
-    x: { ticks: { color: '#8892a4', maxRotation: 45, font: { size: 10 } }, grid: { color: '#2e3250' } },
+    x: { ticks: { color: '#8892a4', maxRotation: 45, autoSkip: true, maxTicksLimit: 7, font: { size: 10 } }, grid: { color: '#2e3250' } },
     y: { ticks: { color: '#8892a4', font: { size: 10 } }, grid: { color: '#2e3250' } },
   },
 }

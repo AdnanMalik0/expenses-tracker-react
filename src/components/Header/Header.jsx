@@ -20,7 +20,7 @@ export default function Header({ loadedFiles, allDataCount, excludedCount, onAdd
           {loadedFiles.length > 0 && (
             <div className="header-actions">
               <button className="btn btn-ghost header-btn" onClick={onAddFiles}>＋ Add Files</button>
-              <button className="btn btn-ghost header-btn hide-on-mobile" onClick={drawerOpen ? onCloseDrawer : onOpenDrawer}>
+              <button className="btn btn-ghost header-btn hide-on-tablet" onClick={drawerOpen ? onCloseDrawer : onOpenDrawer}>
                 🔍 Transactions
                 {excludedCount > 0 && <span className="txn-btn-badge">{excludedCount} excl.</span>}
               </button>

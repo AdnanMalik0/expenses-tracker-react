@@ -1,10 +1,12 @@
 import { useRef, useState } from 'react'
 import MasarifLogo from '../MasarifLogo/MasarifLogo'
+import UserGuide from '../UserGuide/UserGuide'
 import './UploadZone.css'
 
 export default function UploadZone({ onFiles, onCancel }) {
   const inputRef = useRef(null)
   const [dragOver, setDragOver] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
 
   const trigger = () => setTimeout(() => inputRef.current?.click(), 10)
 
@@ -14,6 +16,12 @@ export default function UploadZone({ onFiles, onCancel }) {
 
   return (
     <div className="upload-zone-page">
+      <button
+        className="upload-guide-btn"
+        onClick={() => setGuideOpen(v => !v)}
+        title="User Guide"
+      >?</button>
+
       <div
         className={`upload-card${dragOver ? ' drag-over' : ''}`}
         onClick={trigger}
@@ -48,6 +56,9 @@ export default function UploadZone({ onFiles, onCancel }) {
           </div>
         </div>
       </div>
+
+      <p className="upload-credit">Designed by Adnan Tawheed</p>
+
       <input
         ref={inputRef}
         type="file"
@@ -56,7 +67,8 @@ export default function UploadZone({ onFiles, onCancel }) {
         style={{ display: 'none' }}
         onChange={e => handleFiles(e.target.files)}
       />
-      <p className="upload-credit">Designed by Adnan Tawheed</p>
+
+      <UserGuide isOpen={guideOpen} onClose={() => setGuideOpen(false)} fullscreen />
     </div>
   )
 }

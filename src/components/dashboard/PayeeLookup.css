@@ -19,9 +19,9 @@
 /* ── Slide-in panel ──────────────────────────────────────────── */
 .plu-panel {
   position: fixed;
-  top: 63px;
+  top: var(--header-height, 63px);
   left: 0;
-  height: calc(100vh - 63px);
+  height: calc(100vh - var(--header-height, 63px));
   width: min(480px, 90vw);
   background: rgba(26, 29, 39, 0.96);
   backdrop-filter: blur(18px) saturate(1.4);

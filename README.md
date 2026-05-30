@@ -41,6 +41,7 @@ Upload your bank statement (CSV or Excel), map the columns once, and get an inst
 - **Responsive** — dedicated mobile layout with bottom navigation bar (≤480px)
 - **Swipe-to-close** — right-swipe closes the Transaction Explorer; left-swipe closes Payee Lookup
 - **Safe area aware** — notch/home-indicator padding via `env(safe-area-inset-*)`
+- **User Guide** — accessible on every screen including the upload page via the `?` button
 
 ---
 

@@ -151,6 +151,8 @@ function Breakdown({ onBarClick }) {
 
   const data = { labels, datasets: [{ data: values, backgroundColor: COLORS.slice(0, labels.length), borderColor: '#0f1117', borderWidth: 2, hoverBorderWidth: 3 }] }
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 600
+
   const options = useMemo(() => ({
     responsive: true, maintainAspectRatio: false, cutout: '60%',
     onClick: (e, elements) => {
@@ -161,13 +163,16 @@ function Breakdown({ onBarClick }) {
       onBarClick(payee, txns, e.native)
     },
     plugins: {
-      legend: { position: 'right', labels: { color: '#8892a4', boxWidth: 11, boxHeight: 11, padding: 9, font: { size: 10 } } },
+      legend: {
+        position: isMobile ? 'bottom' : 'right',
+        labels: { color: '#8892a4', boxWidth: 10, boxHeight: 10, padding: isMobile ? 6 : 9, font: { size: 10 } },
+      },
       tooltip: {
         ...CHART_DEFAULTS.plugins.tooltip,
         callbacks: { label: c => { const pct = total > 0 ? ((c.parsed / total) * 100).toFixed(1) : 0; return ` ${fmt(c.parsed, sym)} (${pct}%)` } },
       },
     },
-  }), [total, sym, labels, payeeMap, onBarClick])
+  }), [total, sym, labels, payeeMap, onBarClick, isMobile])
 
   if (!labels.length) return <div className="empty-state"><span>🍩</span><p>No expense data</p></div>
 
@@ -203,6 +208,7 @@ export default function Charts({ onBarClick }) {
         <ChartCard
           title="🍩 Expense Breakdown"
           subtitle="Where your money is going"
+          height="h-360"
           actions={<PayeeLookup />}
         >
           <Breakdown onBarClick={onBarClick} />
