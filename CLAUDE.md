@@ -15,9 +15,25 @@ npm run dev       # Dev server (localhost:5173)
 npm run build     # Production build
 npm run lint      # ESLint
 npm run preview   # Preview production build
+npm run icons     # Regenerate PWA icons from favicon.svg (requires sharp)
 ```
 
 No test runner is configured.
+
+## Deployment
+
+- **Live URL**: [masarif.pages.dev](https://masarif.pages.dev)
+- **Platform**: Cloudflare Pages
+- **GitHub repo**: `AdnanMalik0/expenses-tracker-react`
+- **Deploy method**: Manual via Wrangler CLI — there is NO auto-deploy on git push
+
+To deploy:
+```bash
+npm run build
+wrangler pages deploy dist/
+```
+
+Pushing to GitHub (`git push`) updates the source repo only — it does **not** trigger a Cloudflare deployment. You must run the two commands above to publish a new version live.
 
 ## Dependencies
 

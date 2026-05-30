@@ -66,7 +66,7 @@ Upload your bank statement (CSV or Excel), map the columns once, and get an inst
 ### Install & Run
 
 ```bash
-git clone https://github.com/your-username/expenses-tracker-react.git
+git clone https://github.com/AdnanMalik0/expenses-tracker-react.git
 cd expenses-tracker-react
 npm install
 npm run dev
