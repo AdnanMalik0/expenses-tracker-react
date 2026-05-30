@@ -16,12 +16,6 @@ export default function UploadZone({ onFiles, onCancel }) {
 
   return (
     <div className="upload-zone-page">
-      <button
-        className="upload-guide-btn"
-        onClick={() => setGuideOpen(v => !v)}
-        title="User Guide"
-      >?</button>
-
       <div
         className={`upload-card${dragOver ? ' drag-over' : ''}`}
         onClick={trigger}
@@ -29,6 +23,12 @@ export default function UploadZone({ onFiles, onCancel }) {
         onDragLeave={() => setDragOver(false)}
         onDrop={e => { e.preventDefault(); setDragOver(false); handleFiles(e.dataTransfer.files) }}
       >
+        <button
+          className="upload-guide-btn"
+          onClick={e => { e.stopPropagation(); setGuideOpen(v => !v) }}
+          title="User Guide"
+        >?</button>
+
         <div className="upload-logo-wrap">
           <MasarifLogo size="lg" />
         </div>
@@ -55,9 +55,8 @@ export default function UploadZone({ onFiles, onCancel }) {
             <span className="tag">Auto dedup</span>
           </div>
         </div>
+        <p className="upload-credit">Designed by Adnan Tawheed</p>
       </div>
-
-      <p className="upload-credit">Designed by Adnan Tawheed</p>
 
       <input
         ref={inputRef}

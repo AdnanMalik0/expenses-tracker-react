@@ -468,7 +468,8 @@ These were replaced because they were interdependent and the salary-cycle approa
 - Animated gradient orbs via `::before` / `::after` (blue top-right, purple bottom-left, CSS keyframe animations `upload-orb-a` / `upload-orb-b`)
 - Glassmorphic card: `backdrop-filter: blur(28px) saturate(1.6)`, gradient border `rgba(79,142,247,0.18)`, layered `box-shadow`, card lifts 4px on hover
 - Format tags restyled as rounded pills with accent-tinted border
-- `overflow-x: clip` keeps orbs from causing horizontal scroll without blocking vertical
+- `overflow: hidden` + `height: 100dvh` (with `100vh` fallback) — page is locked to viewport, no scrollbar
+- `?` guide button is positioned `absolute` inside the card (top-right corner, 32×32px), not fixed to the screen
 
 **KPI cards:**
 - Colour stripe `::before` has matching coloured `box-shadow` glow (green/red/blue/yellow/purple)
@@ -488,7 +489,9 @@ These were replaced because they were interdependent and the salary-cycle approa
 
 ### `?` User Guide on Upload/Entry Page ✅
 
-- `UploadZone` renders a floating fixed `?` button (top-right, `z-index: 200`, glassmorphic background, safe-area aware)
+- `UploadZone` renders the `?` button inside the card (position: absolute, top-right corner of the card) — not floating over the screen
+- Button click calls `e.stopPropagation()` so it doesn't trigger the card's file-picker click
+- Credit line ("Designed by Adnan Tawheed") moved inside the card at the bottom
 - Opens `<UserGuide fullscreen />` — guide panel is fullscreen (`top: 0; height: 100dvh`) since there is no header on the upload stage
 - `UserGuide` accepts a `fullscreen` prop; adds `.ug-full` CSS class when true
 - Dashboard header `?` is unchanged — opens guide anchored below the header as before
