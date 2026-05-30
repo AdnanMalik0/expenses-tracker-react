@@ -30,8 +30,10 @@ No test runner is configured.
 To deploy:
 ```bash
 npm run build
-wrangler pages deploy dist/
+wrangler pages deploy dist/ --branch=production
 ```
+
+**Important:** `--branch=production` is required. Without it, Wrangler deploys to a Preview environment and `masarif.pages.dev` (Production) is NOT updated.
 
 Pushing to GitHub (`git push`) updates the source repo only — it does **not** trigger a Cloudflare deployment. You must run the two commands above to publish a new version live.
 
